@@ -1,62 +1,40 @@
-/* Wishlist - BookSpace. Data disimpan di localStorage.
-   Bisa dipakai sebagai file terpisah, atau tempel isinya ke js/main.js. */
-(function () {
-  var KEY = 'bookspace_wishlist';
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wishlist | BookSpace</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/wishlist.css">
+</head>
+<body>
+  <!-- Sesuaikan navbar ini dengan navbar di index.html -->
+  <header class="wl-nav">
+    <a href="index.html" class="wl-brand">BookSpace</a>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="katalog.html">Katalog</a>
+      <a href="wishlist.html" aria-current="page">Wishlist</a>
+    </nav>
+  </header>
 
-  function load() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || []; }
-    catch (e) { return []; }
-  }
-  function save(list) {
-    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
-  }
+  <main class="wl-main">
+    <h1>Wishlist</h1>
+    <p class="wl-count" id="wl-count" aria-live="polite"></p>
 
-  // API untuk halaman katalog: BookSpaceWishlist.add({id,title,author,cover})
-  window.BookSpaceWishlist = {
-    get: load,
-    has: function (id) { return load().some(function (b) { return b.id === id; }); },
-    add: function (book) {
-      var list = load();
-      if (!list.some(function (b) { return b.id === book.id; })) { list.push(book); save(list); }
-    },
-    remove: function (id) { save(load().filter(function (b) { return b.id !== id; })); }
-  };
+    <!-- Daftar buku tersimpan -->
+    <section id="wl-list" class="wl-grid" aria-label="Daftar buku tersimpan"></section>
 
-  var listEl = document.getElementById('wl-list');
-  if (!listEl) return; // bukan halaman wishlist
-  var emptyEl = document.getElementById('wl-empty');
-  var countEl = document.getElementById('wl-count');
+    <!-- Tampilan wishlist kosong -->
+    <section id="wl-empty" class="wl-empty" hidden>
+      <div class="wl-empty-icon" aria-hidden="true">♡</div>
+      <h2>Wishlist kamu masih kosong</h2>
+      <p>Simpan buku yang ingin kamu baca dari katalog, nanti muncul di sini.</p>
+      <a class="wl-btn" href="katalog.html">Jelajahi katalog</a>
+    </section>
+  </main>
 
-  function render() {
-    var books = load();
-    listEl.innerHTML = '';
-    emptyEl.hidden = books.length > 0;
-    countEl.textContent = books.length ? books.length + ' buku tersimpan' : '';
-
-    books.forEach(function (b) {
-      var card = document.createElement('article');
-      card.className = 'wl-card';
-
-      var img = document.createElement('img');
-      img.src = b.cover || 'images/placeholder.jpg';
-      img.alt = 'Sampul ' + b.title;
-
-      var body = document.createElement('div');
-      body.className = 'wl-card-body';
-      var h = document.createElement('h3'); h.textContent = b.title;
-      var p = document.createElement('p'); p.textContent = b.author || '';
-      var btn = document.createElement('button');
-      btn.className = 'wl-remove'; btn.type = 'button';
-      btn.textContent = 'Hapus dari wishlist';
-      btn.addEventListener('click', function () {
-        window.BookSpaceWishlist.remove(b.id);
-        render();
-      });
-
-      body.append(h, p, btn);
-      card.append(img, body);
-      listEl.appendChild(card);
-    });
-  }
-  render();
-})();
+  <script src="js/main.js"></script>
+  <script src="js/wishlist.js"></script>
+</body>
+</html>
