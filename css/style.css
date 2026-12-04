@@ -128,3 +128,33 @@ nav a:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* Search Book */
+.search-box {
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto 45px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px 22px;
+    border: 1px solid #d8c9b9;
+    border-radius: 30px;
+    background-color: #fffdf9;
+    color: #49382f;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.search-box input:focus {
+    border-color: #a66b50;
+    box-shadow: 0 3px 12px rgba(73, 56, 47, 0.10);
+}
+
+.search-box input::placeholder {
+    color: #a69a90;
+}
