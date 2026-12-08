@@ -18,9 +18,9 @@ Aplikasi antarmuka web (front-end) untuk sistem informasi katalog toko buku inde
 
 ## Konsep Desain & Antarmuka
 
-* **Tata Letak (Layout):** Mengusung gaya minimalis yang terinspirasi dari rak buku independen dengan hierarki visual yang bersih dan navigasi konsisten di seluruh halaman.
+* **Tata Letak (Layout):** terinspirasi dari rak buku independen dengan bersih dan navigasi konsisten di seluruh halaman.
 * **Tipografi:** Menggunakan kombinasi font **Playfair Display** (serif) untuk judul dan tajuk editorial agar terasa klasik dan literer, dipadukan dengan **DM Sans** (sans-serif) untuk teks isi dan elemen antarmuka agar mudah dibaca.
-* **Responsivitas:** Dirancang agar nyaman diakses baik melalui perangkat desktop maupun layar ponsel (*mobile-friendly*).
+* **Responsivitas:** nyaman diakses baik melalui perangkat desktop maupun layar ponsel
 
 ---
 
