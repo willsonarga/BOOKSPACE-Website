@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wishlist | BookSpace</title>
+  <title>Wishlist</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/wishlist.css">
 </head>
+
 <body>
   <!-- Sesuaikan navbar ini dengan navbar di index.html -->
   <header class="wl-nav">
     <a href="index.html" class="wl-brand">BookSpace</a>
     <nav>
       <a href="index.html">Beranda</a>
-      <a href="katalog.html">Katalog</a>
+      <a href="catalog.html">Katalog</a>
       <a href="wishlist.html" aria-current="page">Wishlist</a>
     </nav>
   </header>
@@ -21,6 +23,7 @@
   <main class="wl-main">
     <h1>Wishlist</h1>
     <p class="wl-count" id="wl-count" aria-live="polite"></p>
+    <p class="wl-status" id="wl-status" role="status" aria-live="polite"></p>
 
     <!-- Daftar buku tersimpan -->
     <section id="wl-list" class="wl-grid" aria-label="Daftar buku tersimpan"></section>
@@ -30,11 +33,11 @@
       <div class="wl-empty-icon" aria-hidden="true">♡</div>
       <h2>Wishlist kamu masih kosong</h2>
       <p>Simpan buku yang ingin kamu baca dari katalog, nanti muncul di sini.</p>
-      <a class="wl-btn" href="katalog.html">Jelajahi katalog</a>
+      <a class="wl-btn" href="catalog.html">Jelajahi katalog</a>
     </section>
   </main>
 
-  <script src="js/main.js"></script>
   <script src="js/wishlist.js"></script>
 </body>
+
 </html>
