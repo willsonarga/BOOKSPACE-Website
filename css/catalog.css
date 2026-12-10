@@ -1,0 +1,278 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fffdf8;
+    color: #34352f;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #fffdf8;
+    padding: 17px 0;
+    box-shadow: 0 2px 15px #00000008;
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #35483b;
+}
+
+.navbar-brand span,
+.catalog-footer span {
+    color: #dc8da7;
+}
+
+.nav-link {
+    color: #55584f;
+    font-size: 14px;
+    margin: 0 9px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #c77f98;
+}
+
+/* HERO */
+.catalog-hero {
+    background: #d9eee3;
+    padding: 65px 0 75px;
+}
+
+.eyebrow {
+    color: #a76d7d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.catalog-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 58px);
+    color: #354b3d;
+    line-height: 1.15;
+    margin: 15px 0;
+}
+
+.catalog-hero p {
+    color: #617267;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    background: white;
+    max-width: 600px;
+    padding: 13px 20px;
+    border-radius: 7px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 5px 20px #0000000c;
+}
+
+.search-box i {
+    color: #b77c8f;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+/* KATALOG */
+.catalog-main {
+    padding-top: 65px;
+    padding-bottom: 90px;
+}
+
+.catalog-heading {
+    margin-bottom: 25px;
+}
+
+.catalog-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin: 10px 0 5px;
+}
+
+.catalog-heading p {
+    color: #89877e;
+    font-size: 12px;
+}
+
+.genre-filter {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    border: 1px solid #e9e2d8;
+    background: white;
+    color: #68665e;
+    border-radius: 30px;
+    padding: 9px 17px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #35483b;
+    border-color: #35483b;
+    color: white;
+}
+
+/* KARTU BUKU */
+.book-item {
+    height: 100%;
+}
+
+.book-card {
+    height: 100%;
+    background: white;
+    border: 1px solid #eee9e1;
+    border-radius: 9px;
+    padding: 11px;
+    transition: 0.25s;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #00000010;
+}
+
+.book-image {
+    height: 245px;
+    background: #f2eee7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 5px;
+    position: relative;
+}
+
+.book-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: 0.3s;
+}
+
+.book-card:hover .book-image img {
+    transform: scale(1.04);
+}
+
+.book-details {
+    padding: 14px 3px 5px;
+}
+
+.book-genre {
+    color: #b77c8f;
+    text-transform: uppercase;
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.book-details h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 8px 0 5px;
+    min-height: 42px;
+}
+
+.book-details p {
+    font-size: 11px;
+    color: #88877e;
+    margin-bottom: 12px;
+}
+
+.detail-link {
+    display: inline-block;
+    color: #536c58;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.detail-link:hover {
+    color: #c77f98;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 60px 20px;
+    color: #88877e;
+}
+
+.empty-message i {
+    font-size: 40px;
+    color: #c77f98;
+}
+
+.empty-message h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 15px 0 8px;
+    color: #35483b;
+}
+
+/* FOOTER */
+.catalog-footer {
+    background: #35483b;
+    color: white;
+    text-align: center;
+    padding: 45px 15px 25px;
+}
+
+.catalog-footer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+.catalog-footer p {
+    font-size: 12px;
+    color: #d0d7ce;
+    margin: 10px 0 22px;
+}
+
+.catalog-footer small {
+    font-size: 10px;
+    color: #d0d7ce;
+}
+
+@media (max-width: 576px) {
+    .catalog-hero {
+        padding: 45px 0;
+    }
+
+    .book-image {
+        height: 195px;
+    }
+
+    .book-details h3 {
+        font-size: 13px;
+    }
+
+    .catalog-main {
+        padding-top: 45px;
+    }
+}
