@@ -1,222 +1,213 @@
+// Wishlist, toast, dan tombol hati. Dipakai di semua halaman.
+// Skrip ini harus dimuat setelah books-data.js dan book-card.js.
 (function () {
-  'use strict';
+  "use strict";
 
-  var STORAGE_KEY = 'bookspace_wishlist';
+  const KUNCI_STORAGE = "bookspace_wishlist";
 
-  function readWishlist() {
-    var value = window.localStorage.getItem(STORAGE_KEY);
-    if (!value) return [];
+  // ---------- simpan & baca localStorage ----------
 
-    var books = JSON.parse(value);
-    if (!Array.isArray(books)) {
-      throw new Error('Data wishlist tidak valid.');
+  function samakanFormat(id) {
+    return String(id || "").trim().toLowerCase();
+  }
+
+  function bacaDaftar() {
+    try {
+      const daftar = JSON.parse(localStorage.getItem(KUNCI_STORAGE) || "[]");
+      return Array.isArray(daftar) ? daftar : [];
+    } catch (error) {
+      return [];
     }
-
-    return books;
   }
 
-  function writeWishlist(books) {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
-  }
-
-  function getBookId(id, title) {
-    return String(id || title || '').trim().toLowerCase();
-  }
-
-  function normalizeBook(book) {
-    if (!book || typeof book !== 'object' || !book.title) {
-      throw new Error('Data buku tidak lengkap.');
-    }
-
-    var title = String(book.title).trim();
-    var id = getBookId(book.id, title);
-    if (!title || !id) {
-      throw new Error('Buku harus memiliki judul dan ID yang valid.');
-    }
-
-    return {
-      id: id,
-      title: title,
-      author: book.author ? String(book.author).trim() : '',
-      cover: book.cover ? String(book.cover) : ''
-    };
-  }
-
-  function showStatus(message, isError) {
-    var status = document.getElementById('wl-status');
-    if (!status) return;
-
-    status.textContent = message;
-    status.classList.toggle('wl-error', Boolean(isError));
-  }
-
-  window.BookSpaceWishlist = {
-    get: readWishlist,
-    has: function (id) {
-      var bookId = getBookId(id);
-      return readWishlist().some(function (book) {
-        return getBookId(book.id, book.title) === bookId;
-      });
-    },
-    add: function (book) {
-      var item = normalizeBook(book);
-      var books = readWishlist();
-      if (books.some(function (savedBook) {
-        return getBookId(savedBook.id, savedBook.title) === item.id;
-      })) {
-        return false;
-      }
-
-      books.push(item);
-      writeWishlist(books);
+  // return false kalau browser menolak menyimpan
+  function simpanDaftar(daftar) {
+    try {
+      localStorage.setItem(KUNCI_STORAGE, JSON.stringify(daftar));
       return true;
-    },
-    remove: function (id) {
-      var bookId = getBookId(id);
-      var books = readWishlist();
-      var remaining = books.filter(function (book) {
-        return getBookId(book.id, book.title) !== bookId;
-      });
+    } catch (error) {
+      return false;
+    }
+  }
 
-      if (remaining.length !== books.length) writeWishlist(remaining);
-      return remaining.length !== books.length;
+  const penyimpanan = {
+    ambil: bacaDaftar,
+
+    jumlah() {
+      return bacaDaftar().length;
+    },
+
+    sudahAda(kunci) {
+      return bacaDaftar().some((item) => samakanFormat(item.id) === samakanFormat(kunci));
+    },
+
+    tambah(buku) {
+      const kunci = DataBuku.kunci(buku);
+      if (penyimpanan.sudahAda(kunci)) return false;
+
+      const daftar = bacaDaftar();
+      daftar.push({
+        id: samakanFormat(kunci),
+        title: buku.title,
+        author: buku.author,
+        cover: buku.image
+      });
+      return simpanDaftar(daftar);
+    },
+
+    hapus(kunci) {
+      const daftarLama = bacaDaftar();
+      const daftarBaru = daftarLama.filter((item) => samakanFormat(item.id) !== samakanFormat(kunci));
+      if (daftarBaru.length === daftarLama.length) return false;
+      return simpanDaftar(daftarBaru);
     }
   };
 
-  function renderWishlist() {
-    var list = document.getElementById('wl-list');
-    if (!list) return;
+  // ---------- toast ----------
 
-    var empty = document.getElementById('wl-empty');
-    var count = document.getElementById('wl-count');
-    if (!empty || !count) {
-      throw new Error('Elemen wishlist tidak lengkap pada halaman.');
+  function ambilWadahToast() {
+    let wadah = document.getElementById("bkToastRegion");
+    if (!wadah) {
+      wadah = document.createElement("div");
+      wadah.id = "bkToastRegion";
+      wadah.className = "bk-toast-region";
+      wadah.setAttribute("role", "status");
+      wadah.setAttribute("aria-live", "polite");
+      document.body.appendChild(wadah);
+    }
+    return wadah;
+  }
+
+  // tautan = { href, label } (opsional)
+  function tampilkanToast(pesan, tautan) {
+    const wadah = ambilWadahToast();
+    const toast = document.createElement("div");
+    toast.className = "bk-toast";
+
+    const teks = document.createElement("span");
+    teks.textContent = pesan;
+    toast.appendChild(teks);
+
+    if (tautan) {
+      const link = document.createElement("a");
+      link.href = tautan.href;
+      link.textContent = tautan.label;
+      toast.appendChild(link);
     }
 
-    var books = window.BookSpaceWishlist.get();
-    list.textContent = '';
-    empty.hidden = books.length > 0;
-    count.textContent = books.length ? books.length + ' buku tersimpan' : '';
-    showStatus('', false);
+    wadah.appendChild(toast);
 
-    books.forEach(function (book) {
-      if (!book || !book.title) {
-        throw new Error('Ada data buku yang tidak valid di wishlist.');
-      }
+    // maksimal 3 toast di layar
+    while (wadah.children.length > 3) {
+      wadah.removeChild(wadah.firstChild);
+    }
 
-      var card = document.createElement('article');
-      card.className = 'wl-card';
+    setTimeout(() => {
+      toast.classList.add("is-leaving");
+      setTimeout(() => toast.remove(), 250);
+    }, 2800);
+  }
 
-      var image = document.createElement('img');
-      image.src = book.cover || 'images/placeholder.jpg';
-      image.alt = 'Sampul ' + book.title;
-      image.loading = 'lazy';
-      image.addEventListener('error', function () {
-        image.hidden = true;
-      });
+  // ---------- angka di navbar ----------
 
-      var body = document.createElement('div');
-      body.className = 'wl-card-body';
-
-      var title = document.createElement('h3');
-      title.textContent = book.title;
-
-      var author = document.createElement('p');
-      author.textContent = book.author || 'Penulis tidak diketahui';
-
-      var removeButton = document.createElement('button');
-      removeButton.className = 'wl-remove';
-      removeButton.type = 'button';
-      removeButton.textContent = 'Hapus dari wishlist';
-      removeButton.addEventListener('click', function () {
-        try {
-          window.BookSpaceWishlist.remove(book.id || book.title);
-          renderWishlist();
-        } catch (error) {
-          showStatus('Wishlist gagal diperbarui: ' + error.message, true);
-        }
-      });
-
-      body.append(title, author, removeButton);
-      card.append(image, body);
-      list.appendChild(card);
+  function perbaruiJumlahNavbar() {
+    document.querySelectorAll("[data-wishlist-count]").forEach((el) => {
+      el.textContent = penyimpanan.jumlah();
     });
   }
 
-  function setupCatalogButtons() {
-    document.querySelectorAll('.book').forEach(function (card) {
-      var titleElement = card.querySelector('h3');
-      if (!titleElement || card.querySelector('.wl-toggle')) return;
+  // ---------- tombol hati ----------
 
-      var authorElement = card.querySelector('p');
-      var coverElement = card.querySelector('img');
-      var title = titleElement.textContent.trim();
-      var book = {
-        id: getBookId(card.getAttribute('data-book-id'), title),
-        title: title,
-        author: authorElement ? authorElement.textContent.trim() : '',
-        cover: coverElement ? coverElement.getAttribute('src') : ''
-      };
-
-      var button = document.createElement('button');
-      button.className = 'wl-toggle';
-      button.type = 'button';
-
-      function updateButton() {
-        var saved = window.BookSpaceWishlist.has(book.id);
-        button.textContent = saved ? '♥ Tersimpan' : '♡ Simpan ke wishlist';
-        button.setAttribute('aria-pressed', String(saved));
-      }
-
-      button.addEventListener('click', function () {
-        try {
-          if (window.BookSpaceWishlist.has(book.id)) {
-            window.BookSpaceWishlist.remove(book.id);
-            showStatus('Buku dihapus dari wishlist.', false);
-          } else {
-            window.BookSpaceWishlist.add(book);
-            showStatus('Buku ditambahkan ke wishlist.', false);
-          }
-          updateButton();
-        } catch (error) {
-          showStatus('Wishlist gagal diperbarui: ' + error.message, true);
-        }
-      });
-
-      card.appendChild(button);
-      try {
-        updateButton();
-      } catch (error) {
-        button.disabled = true;
-        showStatus('Wishlist tidak dapat dimuat: ' + error.message, true);
-      }
+  // ikon hati kosong/penuh diatur CSS berdasarkan aria-pressed
+  function sinkronkanTombol(area) {
+    const tombolTombol = (area || document).querySelectorAll("[data-wishlist-toggle]");
+    tombolTombol.forEach((tombol) => {
+      const tersimpan = penyimpanan.sudahAda(tombol.dataset.bookKey);
+      tombol.setAttribute("aria-pressed", String(tersimpan));
     });
   }
 
-  try {
-    renderWishlist();
-    setupCatalogButtons();
-  } catch (error) {
-    showStatus('Wishlist tidak dapat dimuat: ' + error.message, true);
+  function kabarkanPerubahan() {
+    window.dispatchEvent(new CustomEvent("wishlist:berubah"));
   }
 
-  window.addEventListener('storage', function (event) {
-    if (event.key !== STORAGE_KEY && event.key !== null) return;
+  function ubahStatusWishlist(tombol) {
+    const kunci = tombol.dataset.bookKey;
+    const buku = DataBuku.cariDariKunci(kunci);
+    const judul = buku ? buku.title : kunci.split("::")[0];
 
-    try {
-      renderWishlist();
-      document.querySelectorAll('.book').forEach(function (card) {
-        var button = card.querySelector('.wl-toggle');
-        var titleElement = card.querySelector('h3');
-        if (!button || !titleElement) return;
+    if (penyimpanan.sudahAda(kunci)) {
+      if (penyimpanan.hapus(kunci)) {
+        tampilkanToast("“" + judul + "” sudah dihapus dari wishlist.");
+      }
+    } else if (buku && penyimpanan.tambah(buku)) {
+      tampilkanToast("“" + judul + "” masuk wishlist.", { href: "wishlist.html", label: "Lihat" });
+    } else {
+      tampilkanToast("Wishlist nggak bisa disimpan di browser ini.");
+      return;
+    }
 
-        var id = getBookId(card.getAttribute('data-book-id'), titleElement.textContent);
-        var saved = window.BookSpaceWishlist.has(id);
-        button.textContent = saved ? '♥ Tersimpan' : '♡ Simpan ke wishlist';
-        button.setAttribute('aria-pressed', String(saved));
-      });
-    } catch (error) {
-      showStatus('Wishlist gagal diperbarui: ' + error.message, true);
+    perbaruiJumlahNavbar();
+    sinkronkanTombol();
+    kabarkanPerubahan();
+  }
+
+  // satu listener di document, jadi tombol yang dibuat belakangan juga ikut jalan
+  document.addEventListener("click", (event) => {
+    const tombol = event.target.closest("[data-wishlist-toggle]");
+    if (tombol) ubahStatusWishlist(tombol);
+  });
+
+  // kalau wishlist diubah dari tab lain
+  window.addEventListener("storage", (event) => {
+    if (event.key === KUNCI_STORAGE || event.key === null) {
+      perbaruiJumlahNavbar();
+      sinkronkanTombol();
+      kabarkanPerubahan();
     }
   });
+
+  // ---------- halaman wishlist.html ----------
+
+  // kalau buku sudah tidak ada di katalog, pakai data yang tersimpan
+  function bukuDariItemTersimpan(item) {
+    const bukuKatalog = DataBuku.cariDariKunci(item.id);
+    if (bukuKatalog) return bukuKatalog;
+
+    return {
+      title: item.title,
+      author: item.author || "",
+      image: item.cover,
+      genre: "",
+      year: "",
+      rating: 0,
+      reviewCount: 0
+    };
+  }
+
+  function tampilkanHalamanWishlist() {
+    const daftarEl = document.getElementById("wl-list");
+    if (!daftarEl) return;
+
+    const pesanKosong = document.getElementById("wl-empty");
+    const teksJumlah = document.getElementById("wl-count");
+    const itemTersimpan = penyimpanan.ambil();
+
+    pesanKosong.hidden = itemTersimpan.length > 0;
+    teksJumlah.textContent = itemTersimpan.length ? itemTersimpan.length + " buku tersimpan" : "";
+
+    const kartu = itemTersimpan.map((item) => KartuBuku.buatHtml(bukuDariItemTersimpan(item)));
+    daftarEl.innerHTML = kartu.join("");
+
+    sinkronkanTombol(daftarEl);
+  }
+
+  window.addEventListener("wishlist:berubah", tampilkanHalamanWishlist);
+
+  // dipakai skrip halaman lain
+  window.Wishlist = { sinkronkanTombol, tampilkanToast };
+
+  perbaruiJumlahNavbar();
+  sinkronkanTombol();
+  tampilkanHalamanWishlist();
 })();
