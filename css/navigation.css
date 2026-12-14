@@ -1,0 +1,73 @@
+/* Navbar, dipakai di semua halaman */
+.bookspace-navbar {
+  min-height: 72px;
+  padding: 0 !important;
+  background: var(--warna-latar) !important;
+  border-bottom: 1px solid var(--warna-garis);
+  z-index: 1030;
+}
+.bookspace-navbar > .container { min-height: 72px; display: flex; align-items: center; }
+
+/* Logo */
+.bookspace-navbar .navbar-brand {
+  margin: 0;
+  padding: 0;
+  color: var(--warna-utama) !important;
+  font-family: var(--font-judul);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -.5px;
+}
+.bookspace-navbar .navbar-brand span { color: var(--warna-aksen); }
+
+.bookspace-navbar .navbar-collapse { flex-grow: 0; margin-left: auto; }
+.bookspace-navbar .navbar-nav { gap: 4px; }
+
+/* Tautan menu; halaman aktif diberi garis bawah tipis */
+.bookspace-navbar .nav-link {
+  position: relative;
+  padding: .75rem .8rem !important;
+  color: #4d5249 !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+.bookspace-navbar .nav-link:hover { color: var(--warna-aksen) !important; }
+.bookspace-navbar .nav-link.active { color: var(--warna-utama) !important; }
+.bookspace-navbar .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: .8rem;
+  right: .8rem;
+  bottom: .35rem;
+  height: 2px;
+  background: var(--warna-aksen);
+}
+
+/* Tombol utama pojok kanan: Wishlist Saya (n). Tampil "aktif" saat berada di halaman wishlist. */
+.bookspace-navbar .bookspace-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-left: 14px;
+  padding: .55rem 1rem;
+  border: 1px solid var(--warna-utama);
+  border-radius: var(--radius);
+  background: var(--warna-utama);
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .2s ease, border-color .2s ease;
+}
+.bookspace-navbar .bookspace-nav-cta:hover { background: var(--warna-utama-gelap); }
+.bookspace-navbar .bookspace-nav-cta.active { background: var(--warna-aksen); border-color: var(--warna-aksen); }
+
+.bookspace-navbar .navbar-toggler { margin-left: auto; border: 1px solid var(--warna-garis); border-radius: var(--radius); box-shadow: none; }
+
+@media (max-width: 991.98px) {
+  .bookspace-navbar .navbar-collapse { flex-basis: 100%; width: 100%; padding: .3rem 0 1rem; }
+  .bookspace-navbar .navbar-nav { gap: 0; }
+  .bookspace-navbar .nav-link { padding: .7rem 0 !important; }
+  .bookspace-navbar .nav-link.active::after { left: 0; right: auto; width: 32px; }
+  .bookspace-navbar .bookspace-nav-cta { margin: .6rem 0 0; }
+}

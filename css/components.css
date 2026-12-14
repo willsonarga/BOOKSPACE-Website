@@ -1,0 +1,260 @@
+/* Gaya bersama untuk semua halaman: warna, tombol, kartu buku, toast, footer */
+
+/* warna & font */
+:root {
+  --warna-teks: #26302a;
+  --warna-teks-pudar: #6a6e64;
+  --warna-garis: #d9d3c5;
+  --warna-latar: #fbf8f1;
+  --warna-putih: #ffffff;
+  --warna-utama: #35483b;
+  --warna-utama-gelap: #26352b;
+  --warna-aksen: #a8475f;
+  --warna-bintang: #b07d1f;
+  --radius: 3px;
+  --font-isi: 'DM Sans', sans-serif;
+  --font-judul: 'Playfair Display', serif;
+}
+
+/* dasar */
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  display: flex;               /* footer selalu menempel di dasar layar */
+  flex-direction: column;
+  background: var(--warna-latar);
+  color: var(--warna-teks);
+  font-family: var(--font-isi);
+}
+body > main { flex: 1 0 auto; }
+
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4 { font-family: var(--font-judul); color: var(--warna-utama); }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(168, 71, 95, .45);
+  outline-offset: 2px;
+}
+
+/* tombol */
+/* tombol utama; .btn-light untuk latar gelap */
+.btn-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--warna-utama);
+  border-radius: var(--radius);
+  background: var(--warna-utama);
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+.btn-book:hover { background: var(--warna-utama-gelap); border-color: var(--warna-utama-gelap); }
+.btn-book.btn-light { background: var(--warna-latar); border-color: var(--warna-latar); color: var(--warna-utama) !important; }
+.btn-book.btn-light:hover { background: #fff; border-color: #fff; }
+
+/* tombol hati dengan teks */
+.wl-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--warna-utama);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.wl-text-btn:hover { background: rgba(53, 72, 59, .07); }
+.wl-text-btn[aria-pressed="true"] { color: var(--warna-aksen); }
+
+/* tukar ikon & label sesuai aria-pressed */
+[data-wishlist-toggle] .bi-heart-fill,
+[data-wishlist-toggle] .wl-label-on { display: none; }
+[data-wishlist-toggle][aria-pressed="true"] .bi-heart,
+[data-wishlist-toggle][aria-pressed="true"] .wl-label-off { display: none; }
+[data-wishlist-toggle][aria-pressed="true"] .bi-heart-fill { display: inline-block; }
+[data-wishlist-toggle][aria-pressed="true"] .wl-label-on { display: inline; }
+
+/* kartu buku */
+/* grid kartu */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 20px;
+}
+.book-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.book-cover {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background: #ece6d8;
+  border: 1px solid var(--warna-garis);
+}
+/* semua sampul dipaksa rasio 2:3 biar tingginya sama */
+.book-cover a { position: absolute; inset: 0; display: block; }
+.book-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* label di pojok kiri atas sampul */
+.book-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 4px 9px;
+  background: var(--warna-utama);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* tombol hati di pojok kanan atas sampul */
+.wl-heart {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--warna-garis);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .94);
+  color: var(--warna-utama);
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform .15s ease, color .15s ease;
+}
+.wl-heart:hover { transform: scale(1.08); color: var(--warna-aksen); }
+.wl-heart[aria-pressed="true"] { color: var(--warna-aksen); border-color: var(--warna-aksen); }
+
+/* info di bawah sampul */
+.book-meta { padding-top: 10px; }
+.book-meta h3 {
+  margin: 0 0 2px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.book-meta h3 a:hover { color: var(--warna-aksen); }
+.book-author { margin: 0 0 6px; color: var(--warna-teks-pudar); font-size: 13px; }
+.book-facts { display: flex; flex-wrap: wrap; margin: 0 0 6px; padding: 0; font-size: 12px; color: var(--warna-teks-pudar); }
+.book-facts span + span::before { content: "·"; margin: 0 6px; }
+.book-rating { margin: 0; font-size: 12px; color: var(--warna-teks-pudar); }
+.book-rating .star { color: var(--warna-bintang); }
+.book-rating strong { color: var(--warna-teks); }
+
+/* toast */
+.bk-toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 1080;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.bk-toast {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: calc(100vw - 32px);
+  padding: 11px 16px;
+  border-radius: 4px;
+  background: var(--warna-utama-gelap);
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+  pointer-events: auto;
+  animation: bk-toast-in .2s ease;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.bk-toast a { color: #f3c4d1; font-weight: 700; text-decoration: underline; }
+.bk-toast.is-leaving { opacity: 0; transform: translateY(6px); }
+@keyframes bk-toast-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* pola halaman */
+/* judul di bagian atas halaman dalam */
+.page-header {
+  padding: 48px 0 32px;
+  border-bottom: 1px solid var(--warna-garis);
+}
+.page-header h1 { margin: 0 0 10px; font-size: clamp(30px, 4.5vw, 44px); line-height: 1.15; }
+.page-header p { max-width: 620px; margin: 0; color: var(--warna-teks-pudar); font-size: 15px; line-height: 1.7; }
+
+/* tautan teks */
+.text-link { color: var(--warna-utama); font-size: 13px; font-weight: 700; }
+.text-link:hover { color: var(--warna-aksen); }
+
+/* footer */
+.bookspace-footer {
+  margin-top: auto;
+  padding: 44px 0 20px;
+  background: var(--warna-utama);
+  color: #f3efe4;
+}
+.bookspace-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(230px, 1.6fr) repeat(2, minmax(140px, 1fr));
+  gap: 40px;
+  padding-bottom: 32px;
+}
+.bookspace-footer-logo {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #fff;
+  font-family: var(--font-judul);
+  font-size: 26px;
+  font-weight: 700;
+}
+.bookspace-footer-logo span { color: #f0b9cb; }
+.bookspace-footer-brand p { max-width: 360px; margin: 0; color: #cfd6cd; font-size: 13px; line-height: 1.75; }
+.bookspace-footer-links h2 { margin: 3px 0 14px; color: #fff; font-family: var(--font-isi); font-size: 13px; font-weight: 700; }
+.bookspace-footer-links a { display: block; width: fit-content; margin-bottom: 10px; color: #cfd6cd; font-size: 13px; }
+.bookspace-footer-links a:hover { color: #f0b9cb; }
+.bookspace-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+  color: #cfd6cd;
+  font-size: 12px;
+}
+.bookspace-footer-bottom p { margin: 0; }
+
+/* responsif */
+@media (max-width: 991.98px) {
+  .book-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767.98px) {
+  .bookspace-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
+  .bookspace-footer-brand { grid-column: 1 / -1; }
+  .bookspace-footer-bottom { flex-direction: column; gap: 6px; }
+}
+@media (max-width: 575.98px) {
+  .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .book-meta h3 { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bk-toast, .wl-heart, .btn-book { animation: none; transition: none; }
+}
